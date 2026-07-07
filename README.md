@@ -18,7 +18,7 @@
 [![Platform](https://img.shields.io/badge/platform-linux-4D9FFF?style=for-the-badge&logo=linux&logoColor=white)](#)
 [![Backend](https://img.shields.io/badge/backend-go-4D9FFF?style=for-the-badge&logo=go&logoColor=white)](#tech-stack)
 [![Frontend](https://img.shields.io/badge/frontend-flutter-9D6BFF?style=for-the-badge&logo=flutter&logoColor=white)](#tech-stack)
-[![License](https://img.shields.io/badge/license-TBD-gray?style=for-the-badge)](#lizenz)
+[![License](https://img.shields.io/badge/license-MIT-4D9FFF?style=for-the-badge)](#lizenz)
 
 </div>
 
@@ -50,22 +50,14 @@ Lüfter- und Pumpensteuerung für beliebige Hub-Hardware (Corsair Commander, NZX
 
 ## 🧠 Architektur-Prinzip
 
-```
-┌─────────────────────────────────────────────┐
-│               Nervus Daemon (Go)             │
-│                                               │
-│   Device-Registry  →  HID-Transport-Layer    │
-│   (VID/PID + Reports)   (Feature/Input)      │
-│                                               │
-│   Auto-Discovery + Hot-Plug (udev)           │
-└───────────────┬───────────────┬─────────────┘
-                │               │
-         Peripherie-Modul  Fan/AIO-Modul
-                │               │
-        ┌───────┴───────────────┴───────┐
-        │      Flutter UI  /  CLI       │
-        └────────────────────────────────┘
-```
+| Layer | Aufgabe |
+|---|---|
+| 🖥️ **UI-Ebene** | Flutter UI & CLI — greifen auf denselben Daemon zu |
+| 🧩 **Modul-Ebene** | Peripherie-Modul & Fan/AIO-Modul — fachliche Logik, getrennt |
+| ⚙️ **Daemon-Kern (Go)** | Device-/Hub-Registry, HID-Transport-Layer, Auto-Discovery + Hot-Plug (udev) |
+| 🔌 **Hardware** | Beliebige USB-HID-Geräte — Tastatur, Maus, Headset, Fan-Hub, AIO |
+
+**Datenfluss:** Hardware → Daemon-Kern erkennt & liest Rohdaten → Modul verarbeitet fachlich (Battery-Logik, PWM-Kurven, etc.) → UI/CLI zeigt & steuert.
 
 Beide Module teilen sich dasselbe Fundament:
 
@@ -153,7 +145,7 @@ Konsistent mit dem restlichen Fillystudio-Ökosystem (Philox/MyPhiloEngine).
 
 ## 📜 Lizenz
 
-Noch nicht final entschieden — aktuell **All Rights Reserved** während der Entwicklungsphase, **AGPL-3.0** als Kandidat für spätere Veröffentlichung.
+**MIT License** — freie Nutzung, Veränderung und Einbindung auch in kommerzieller Software, solange der Copyright-Hinweis (Nervus / Fillystudio) erhalten bleibt.
 
 ---
 
